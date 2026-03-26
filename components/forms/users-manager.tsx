@@ -1,0 +1,11 @@
+'use client';
+import { useEffect, useState } from 'react';
+
+export function UsersManager() {
+  const [users,setUsers]=useState<any[]>([]); const [email,setEmail]=useState(''); const [fullName,setFullName]=useState(''); const [role,setRole]=useState('viewer'); const [password,setPassword]=useState(''); const [error,setError]=useState('');
+  const load = async()=>{const res=await fetch('/api/users'); const json=await res.json(); setUsers(json.data??[]);};
+  useEffect(()=>{load();},[]);
+  const create = async()=>{setError('');const res=await fetch('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,fullName,role,password})}); if(!res.ok){setError((await res.json()).error||'Failed'); return;} setEmail('');setFullName('');setPassword('');load();};
+  const updateRole = async(id:string,role:string)=>{await fetch('/api/users',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,role})});load();};
+  return <div className='space-y-4'><div className='grid gap-2 rounded border bg-white p-4 md:grid-cols-5'><input value={email} onChange={e=>setEmail(e.target.value)} placeholder='Email'/><input value={fullName} onChange={e=>setFullName(e.target.value)} placeholder='Full name'/><input value={password} onChange={e=>setPassword(e.target.value)} placeholder='Temp password'/><select value={role} onChange={e=>setRole(e.target.value)}><option>admin</option><option>accountant</option><option>supervisor</option><option>viewer</option></select><button onClick={create} className='bg-brand text-white'>Create User</button></div>{error && <p className='text-red-600 text-sm'>{error}</p>}<table className='min-w-full rounded border bg-white text-sm'><thead><tr className='bg-slate-100'><th className='p-2'>Name</th><th>Email</th><th>Role</th><th>Change role</th></tr></thead><tbody>{users.map((u:any)=><tr key={u.id} className='border-t'><td className='p-2'>{u.full_name}</td><td>{u.email}</td><td>{u.role}</td><td><select value={u.role} onChange={(e)=>updateRole(u.id,e.target.value)}><option>admin</option><option>accountant</option><option>supervisor</option><option>viewer</option></select></td></tr>)}</tbody></table></div>;
+}

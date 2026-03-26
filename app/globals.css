@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+input, select, textarea {
+  @apply rounded-md border border-slate-300 px-3 py-2 text-sm;
+}
+
+button {
+  @apply rounded-md px-3 py-2 text-sm font-medium;
+}
