@@ -275,6 +275,18 @@ This lifecycle ensures that units are only dispatched when available and become 
 * **Logging:** File-based event logging
 ---
 
+---
+
+<div align="center">
+
+# 🚨 Emergency Dispatch Simulation System
+
+<br>
+
+Built with  **C**
+
+<br>
+
 ### 👨‍💻 Mujeeb Mominyar
 
 Computer Engineering · Amirkabir University of Technology
@@ -294,4 +306,3 @@ View my GitHub profile →
 </a>
 
 </div>
-
