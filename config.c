@@ -6,7 +6,7 @@
 #include <string.h>
 
 void load_configuration(const char *filename) {
-    FILE *file = fopen("sample_config.txt", "r");
+    FILE *file = fopen(filename, "r");   
     if (!file) {
         printf("Failed to open configuration file: %s\n", filename);
         exit(1);
